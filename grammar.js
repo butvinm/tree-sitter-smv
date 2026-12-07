@@ -45,6 +45,13 @@ module.exports = grammar({
     // `A[` / `E[` begin a bracketed CTL operator, but A and E are also legal
     // variable names, so `A[i]` could equally be an array index.
     [$._expr, $.ctl_bracket_expression],
+    // The type of a variable declaration is optional, so that a declaration
+    // that is still being typed stays part of its section. A name after the
+    // colon is then either a type or the start of the next declaration.
+    [$.variable_definition],
+    // The closing `esac` of a case expression is optional, for the same
+    // reason: a case that is still being typed keeps its range.
+    [$.case_expression],
   ],
 
   rules: {
@@ -88,8 +95,17 @@ module.exports = grammar({
     ivar_declaration: ($) => seq('IVAR', repeat($.variable_definition)),
     frozenvar_declaration: ($) => seq('FROZENVAR', repeat($.variable_definition)),
 
+    // The type and the closing semicolon are optional, so that a declaration
+    // that is still being typed stays part of its section. Without this the
+    // section ends at the last complete declaration, and the indentation of
+    // the line being typed jumps back out of the section.
     variable_definition: ($) =>
-      seq(field('name', $._dotted_identifier), ':', field('type', $._type), ';'),
+      seq(
+        field('name', $._dotted_identifier),
+        ':',
+        optional(field('type', $._type)),
+        optional(';'),
+      ),
 
     define_declaration: ($) => seq('DEFINE', repeat($.define_body)),
 
@@ -298,7 +314,10 @@ module.exports = grammar({
         seq($._expr, '[', field('high', $._expr), ':', field('low', $._expr), ']'),
       ),
 
-    case_expression: ($) => seq('case', repeat($.case_branch), 'esac'),
+    // The closing `esac` is optional, so that a case expression that is
+    // still being typed keeps its range: the branches stay indented, and the
+    // `esac` that closes it returns to the level of the `case`.
+    case_expression: ($) => seq('case', repeat($.case_branch), optional('esac')),
 
     case_branch: ($) =>
       seq(field('condition', $._expr), ':', field('value', $._expr), ';'),

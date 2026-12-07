@@ -229,16 +229,32 @@
           "value": ":"
         },
         {
-          "type": "FIELD",
-          "name": "type",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_type"
-          }
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "type",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_type"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
-          "type": "STRING",
-          "value": ";"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ";"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -1991,8 +2007,16 @@
           }
         },
         {
-          "type": "STRING",
-          "value": "esac"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "esac"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2597,6 +2621,12 @@
     [
       "_expr",
       "ctl_bracket_expression"
+    ],
+    [
+      "variable_definition"
+    ],
+    [
+      "case_expression"
     ]
   ],
   "precedences": [],
