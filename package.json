@@ -1,0 +1,39 @@
+{
+  "name": "tree-sitter-smv",
+  "version": "0.1.0",
+  "description": "NuSMV / nuXmv grammar for tree-sitter",
+  "license": "MIT",
+  "repository": "https://github.com/butvinm/tree-sitter-smv",
+  "author": {
+    "name": "Axel Bouwhuis",
+    "url": "https://github.com/A-Bouw/NuSMV-tree-sitter"
+  },
+  "contributors": [
+    {
+      "name": "Mikhail Butvin",
+      "url": "https://github.com/butvinm"
+    }
+  ],
+  "keywords": [
+    "parser",
+    "tree-sitter",
+    "nusmv",
+    "nuxmv",
+    "smv",
+    "model-checking"
+  ],
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test",
+    "parse": "tree-sitter parse"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.27.0"
+  },
+  "files": [
+    "grammar.js",
+    "queries/",
+    "src/",
+    "tree-sitter.json"
+  ]
+}
