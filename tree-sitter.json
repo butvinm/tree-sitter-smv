@@ -6,10 +6,14 @@
       "camelcase": "Smv",
       "title": "SMV",
       "scope": "source.smv",
-      "file-types": ["smv"],
+      "file-types": [
+        "smv"
+      ],
       "injection-regex": "^(smv|nusmv|nuxmv)$",
       "class-name": "TreeSitterSmv",
-      "highlights": ["queries/highlights.scm"]
+      "highlights": [
+        "queries/highlights.scm"
+      ]
     }
   ],
   "metadata": {
@@ -27,10 +31,10 @@
     }
   },
   "bindings": {
-    "c": true,
+    "c": false,
     "go": false,
     "node": false,
-    "python": false,
+    "python": true,
     "rust": false,
     "swift": false,
     "zig": false

@@ -1,0 +1,32 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = [ "setuptools>=62.4.0", "wheel" ]
+
+[project]
+authors = [
+  { email = "a.m.bouwhuis@student.utwente.nl", name = "Axel Bouwhuis" },
+  { email = "butvin.mikhail@gmail.com", name = "Mikhail Butvin" },
+]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Compilers",
+  "Topic :: Text Processing :: Linguistic",
+  "Typing :: Typed",
+]
+description = "NuSMV / nuXmv grammar for tree-sitter"
+keywords = [ "incremental", "parsing", "tree-sitter", "smv" ]
+license.text = "MIT"
+name = "tree-sitter-smv"
+readme = "README.md"
+requires-python = ">=3.10"
+version = "0.1.0"
+
+[project.urls]
+Homepage = "https://github.com/butvinm/tree-sitter-smv"
+
+[project.optional-dependencies]
+core = [ "tree-sitter~=0.24" ]
+
+[tool.cibuildwheel]
+build = "cp310-*"
+build-frontend = "build"
