@@ -1,5 +1,7 @@
 ; Syntax highlighting for NuSMV / nuXmv.
-; Ordered most-specific first, since Zed applies the first matching pattern.
+;
+; Zed resolves overlapping captures by taking the last capture that starts at
+; a position, so the most specific patterns come last here.
 
 ; ---------------------------------------------------------------- comments
 
@@ -11,6 +13,7 @@
 (real_literal) @number
 (word_literal) @number
 (boolean_literal) @boolean
+(negative_integer) @number
 (self_expression) @variable.special
 
 ; ------------------------------------------------------------------- types
@@ -30,13 +33,13 @@
 
 "of" @keyword
 
-; A module used as a variable's type, e.g. `sub : worker(x)`
+; A module used as a variable's type, e.g. `sub : worker(x)`.
 (module_instantiation module: (identifier) @type)
 
 ; ------------------------------------------------------------ declarations
 
 (module name: (identifier) @type)
-(parameter_list (identifier) @variable)
+(parameter_list (identifier) @variable.parameter)
 (isa_declaration (identifier) @type)
 
 (variable_definition name: (identifier) @variable)
@@ -47,17 +50,69 @@
 (enum_type (identifier) @constant)
 (constants_declaration (identifier) @constant)
 
-; Trailing atom of a dotted path `c.sub.ready`
+; Trailing atom of a dotted path `c.sub.ready`.
 (complex_identifier field: (identifier) @property)
 
 ; --------------------------------------------------------------- functions
 
-(builtin_function) @function
+(builtin_function) @function.builtin
 (call_expression function: (identifier) @function)
 
-; `init(x) := ...` and `next(x) := ...` on the left of an assignment
-(init_target "init" @function)
-(next_target "next" @function)
+; `init(x) := ...` and `next(x) := ...` on the left of an assignment.
+(init_target "init" @function.builtin)
+(init_target (identifier) @variable)
+(next_target "next" @function.builtin)
+(next_target (identifier) @variable)
+
+; ------------------------------------------------------- expression operands
+
+; An identifier in an expression is a variable. The rules above cover the
+; positions where an identifier is something else, so these come after them.
+;
+; A pattern is not anchored to a field, because an anchored one has to match
+; every field it names, and an expression may have only one of them.
+
+(binary_expression
+  (identifier) @variable)
+
+(unary_expression
+  (identifier) @variable)
+
+(ternary_expression
+  (identifier) @variable)
+
+(temporal_unary_expression
+  (identifier) @variable)
+
+(temporal_binary_expression
+  (identifier) @variable)
+
+(bounded_temporal_expression
+  (identifier) @variable)
+
+(ctl_bracket_expression
+  (identifier) @variable)
+
+(case_branch
+  (identifier) @variable)
+
+(parenthesized_expression
+  (identifier) @variable)
+
+(set_expression
+  (identifier) @variable)
+
+(index_expression
+  (identifier) @variable)
+
+(bit_selection_expression
+  (identifier) @variable)
+
+(call_expression
+  (identifier) @variable)
+
+(compute_expression
+  (identifier) @variable)
 
 ; ---------------------------------------------------------------- keywords
 
