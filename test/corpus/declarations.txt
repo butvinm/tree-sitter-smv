@@ -99,3 +99,47 @@ MODULE main
   (comment)
   (module
     name: (identifier)))
+
+================================================================================
+A declaration that is not finished yet
+================================================================================
+
+MODULE main
+  VAR
+    ready : boolean;
+    wait
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module
+    name: (identifier)
+    (var_declaration
+      (variable_definition
+        name: (identifier)
+        type: (boolean_type))
+      (variable_definition
+        name: (identifier)
+        (MISSING ":")))))
+
+================================================================================
+A declaration without its semicolon
+================================================================================
+
+MODULE main
+  VAR
+    ready : boolean
+    wait : boolean;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (module
+    name: (identifier)
+    (var_declaration
+      (variable_definition
+        name: (identifier)
+        type: (boolean_type))
+      (variable_definition
+        name: (identifier)
+        type: (boolean_type)))))
